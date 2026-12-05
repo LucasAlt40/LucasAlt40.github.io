@@ -37,6 +37,6 @@
   .controls { margin-left: auto; }
   .footer { padding-bottom: 110px; }
 }
-@media (max-width: 380px) {
+@media (max-width: 560px) {
   .controls__cv { display: none; }
 }

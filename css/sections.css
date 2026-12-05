@@ -1,4 +1,4 @@
-.principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px 48px; padding: 72px 0; }
+.principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 40px 48px; padding: 72px 0; }
 .principle__n { color: var(--muted); }
 .principle__title { margin: 12px 0; font-size: 28px; line-height: 1.15; font-weight: 600; letter-spacing: -0.01em; }
 .principle p { font-size: 16px; line-height: 1.65; color: var(--body); }
@@ -22,7 +22,7 @@
 .feature__shot { display: block; }
 .feature__shot img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border: 1px solid var(--line); border-radius: var(--radius); }
 
-.side-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 40px; padding-top: 40px; border-top: 1px solid var(--line); }
+.side-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 40px; padding-top: 40px; border-top: 1px solid var(--line); }
 .side { display: flex; flex-direction: column; gap: 14px; }
 .side__shot img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; background: var(--panel); border-radius: var(--radius); }
 .side__tagline { font-size: 18px; font-weight: 600; }
@@ -53,7 +53,7 @@ a.course__note:hover { background: color-mix(in srgb, var(--accent) 18%, transpa
 .edu__languages { padding-top: 8px; font-size: 17px; }
 
 .stack { padding-top: 64px; padding-bottom: 24px; }
-.stack__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px 48px; }
+.stack__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 28px 48px; }
 .stack__grid dt { margin-bottom: 8px; color: var(--muted); }
 .stack__grid dd { font-size: 17px; line-height: 1.55; }
 
