@@ -34,7 +34,7 @@ export const content = {
       archDoneLabel: "o que já pratico no dia a dia",
       archStudyLabel: "o que estou estudando agora",
       projectsTitle: "Coisas que construí",
-      projectsMeta: "3 projetos · 1 em produção · 2 open source",
+      projectsMeta: "4 projetos · 1 em produção · 3 open source",
       featuredMeta: "TCC · em produção",
       myRole: "minha parte →",
       built: "o que construímos",
@@ -98,7 +98,7 @@ export const content = {
       ],
       whoami: ["lucas theodoro, engenheiro full stack pleno", "araraquara/sp · desde 2021 · rumo a arquiteto"],
       arch: ["estudando: padrões de integração,", "DDD estratégico e ADRs"],
-      projects: ["oficina-das-meninas/  project-atlas/  cambar/"],
+      projects: ["oficina-das-meninas/  recta-pluggy/", "project-atlas/  cambar/"],
       stack: ["java · spring boot · kafka · angular", ".net · rust · tauri · swift"],
       themeDark: "tema escuro ativado",
       themeLight: "tema claro ativado",
@@ -230,6 +230,17 @@ export const content = {
       alt: "Página inicial do site da Oficina das Meninas, com o logo da ONG e o lema Amor, respeito e acolhimento",
     },
     sideProjects: [
+      {
+        name: "Recta (versão pessoal)",
+        tagline: "Controle financeiro alimentado por Open Finance",
+        image: "assets/projects/recta-pluggy.jpg",
+        alt: "Três telas do app no celular com dados de demonstração: fatura fechada do cartão, saldo nos bancos com projeção do mês e relatórios de receitas e despesas",
+        description:
+          "Nasceu de uma dor minha: saber quanto vai sobrar no fim do mês sem digitar gasto nenhum. Adaptei o Recta, do O Primo Dev, para um app só meu, rodando em casa num Raspberry Pi, que importa contas, cartões, faturas e investimentos pela API de Open Finance da Pluggy. Reescrevi o backend com importação idempotente, ligação automática de pagamentos de fatura, transferências e estornos, regras de categoria que o app aprende sozinho, projeção de caixa e até as aproximações do Apple Pay via Atalhos do iPhone.",
+        status: "Uso pessoal · self-hosted · código aberto",
+        tags: ["Open Finance", "Pluggy API", "TypeScript", "Fastify", "Prisma", "PostgreSQL", "React", "Docker"],
+        links: [{ label: "GitHub", url: "https://github.com/LucasAlt40/recta-pluggy" }],
+      },
       {
         name: "Project Atlas",
         tagline: "App desktop para orquestrar agentes de IA",
@@ -397,7 +408,7 @@ export const content = {
       archDoneLabel: "what I already practice every day",
       archStudyLabel: "what I'm studying now",
       projectsTitle: "Things I've built",
-      projectsMeta: "3 projects · 1 in production · 2 open source",
+      projectsMeta: "4 projects · 1 in production · 3 open source",
       featuredMeta: "College final project · in production",
       myRole: "my part →",
       built: "what we built",
@@ -461,7 +472,7 @@ export const content = {
       ],
       whoami: ["lucas theodoro, mid-level full stack engineer", "araraquara, brazil · since 2021 · future architect"],
       arch: ["studying: integration patterns,", "strategic DDD, and ADRs"],
-      projects: ["oficina-das-meninas/  project-atlas/  cambar/"],
+      projects: ["oficina-das-meninas/  recta-pluggy/", "project-atlas/  cambar/"],
       stack: ["java · spring boot · kafka · angular", ".net · rust · tauri · swift"],
       themeDark: "dark theme on",
       themeLight: "light theme on",
@@ -593,6 +604,17 @@ export const content = {
       alt: "Home page of the Oficina das Meninas website, showing the nonprofit's logo and its motto: love, respect, and care",
     },
     sideProjects: [
+      {
+        name: "Recta (personal edition)",
+        tagline: "Personal finance fed by Open Finance",
+        image: "assets/projects/recta-pluggy.jpg",
+        alt: "Three phone screens with demo data: a closed credit card bill, bank balance with the month's projection, and income and expense reports",
+        description:
+          "Born from a pain of my own: knowing how much will be left at the end of the month without typing a single expense. I adapted Recta, by O Primo Dev, into a single-user app running at home on a Raspberry Pi that imports accounts, cards, bills and investments through Pluggy's Open Finance API. I rewrote the backend with idempotent imports, automatic matching of bill payments, transfers and refunds, category rules the app learns on its own, cash-flow projection, and even Apple Pay taps via iPhone Shortcuts.",
+        status: "Personal use · self-hosted · open source",
+        tags: ["Open Finance", "Pluggy API", "TypeScript", "Fastify", "Prisma", "PostgreSQL", "React", "Docker"],
+        links: [{ label: "GitHub", url: "https://github.com/LucasAlt40/recta-pluggy" }],
+      },
       {
         name: "Project Atlas",
         tagline: "A desktop app for orchestrating AI agents",
