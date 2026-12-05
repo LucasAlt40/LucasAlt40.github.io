@@ -11,13 +11,14 @@
 .hero__actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
 .hero__side { flex: 1 1 440px; max-width: 540px; display: flex; flex-direction: column; gap: 16px; }
 .hero__id { display: flex; align-items: center; gap: 20px; }
+.hero__caption::first-letter { color: var(--acc); }
 .photo { flex: none; width: 132px; height: 132px; overflow: hidden; background: var(--ph); border: 3px solid var(--card); border-radius: 10px; transform: rotate(-2deg); box-shadow: 0 12px 30px -16px rgba(0, 0, 0, .5); }
 .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
 .hero__caption { white-space: pre-line; line-height: 1.6; color: var(--muted); }
 
-.term-hint { display: flex; align-items: center; gap: 8px; margin: 6px 0 -6px; color: var(--acc); transition: opacity .4s; }
+.term-hint { display: flex; align-items: center; gap: 8px; max-height: 2em; margin: 6px 0 -6px; overflow: hidden; color: var(--acc); transition: opacity .3s, max-height .45s .25s var(--ease-out), margin .45s .25s var(--ease-out); }
 .term-hint__arrow { display: inline-block; animation: nudge 1.4s ease-in-out infinite; }
-.term-hint.is-gone { opacity: 0; }
+.term-hint.is-gone { max-height: 0; margin: 0 0 -16px; opacity: 0; }
 @keyframes nudge { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
 @keyframes glow {
   0%, 100% { box-shadow: 0 24px 48px -24px rgba(0, 0, 0, .55), 0 0 0 0 transparent; }
