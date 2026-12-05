@@ -1,0 +1,39 @@
+:root {
+  --accent: #E8501C;
+  --acc: var(--accent);
+  --bg: #F3F2EE;
+  --ink: #16150F;
+  --body: #3A3830;
+  --muted: #6B685F;
+  --line: #D6D3CA;
+  --band: #EAE8E1;
+  --ph: #E2DFD6;
+  --card: #FFFFFF;
+  --panel: #16150F;
+  --panel-line: #3A3830;
+  --panel-text: #E9E7E0;
+  --panel-muted: #9C998F;
+  --panel-body: #C9C6BC;
+  --font: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --wrap: 1200px;
+  --pad: clamp(20px, 4vw, 40px);
+  --radius: 6px;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --acc: color-mix(in oklab, var(--accent) 78%, white);
+  --bg: #121210;
+  --ink: #EDEBE4;
+  --body: #BDBAB0;
+  --muted: #8E8B82;
+  --line: #2E2C26;
+  --band: #1A1915;
+  --ph: #26251F;
+  --card: #1A1915;
+  --panel: #1E1D18;
+  --panel-line: #34322B;
+  color-scheme: dark;
+}

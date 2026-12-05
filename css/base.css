@@ -1,0 +1,50 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 17px/1.55 var(--font);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color .45s ease, color .45s ease;
+}
+img { max-width: 100%; height: auto; display: block; }
+[hidden] { display: none !important; }
+a { color: var(--ink); }
+a:hover { color: var(--acc); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; border-radius: 4px; }
+p, h1, h2, h3, h4, figure, dl, dd, address { margin: 0; }
+address { font-style: normal; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+
+.wrap { max-width: var(--wrap); margin: 0 auto; padding-inline: var(--pad); }
+.mono { font-family: var(--mono); font-size: 13px; font-weight: 400; }
+.muted { color: var(--muted); }
+.accent { color: var(--acc); }
+.body { font-size: 17px; line-height: 1.6; color: var(--body); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 16px; background: var(--ink); color: var(--bg); border-radius: 999px; }
+.skip:focus { top: 12px; }
+
+@keyframes blink { 0%, 100% { opacity: 1; } 55% { opacity: .12; } }
+@keyframes load { from { opacity: 0; transform: translateY(20px); } }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); } 100% { box-shadow: 0 0 0 16px transparent; } }
+.cur { animation: blink 1.6s ease-in-out infinite; }
+.in { animation: load .8s var(--ease-out) both; animation-delay: var(--d, 0s); }
+.reveal { opacity: 0; transform: translateY(32px); transition: opacity .7s ease, transform .7s var(--ease-out); }
+.reveal.is-in { opacity: 1; transform: none; }
+.lift { transition: transform .35s ease, box-shadow .35s ease; }
+.lift:hover { transform: translateY(-6px) rotate(-.4deg); box-shadow: 0 18px 40px -18px rgba(22, 21, 15, .45); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .reveal { opacity: 1; transform: none; }
+  .lift:hover { transform: none; }
+}
+
+@media print {
+  .dock, .topbar, .term__in, .term__chips, .term-play, .gx { display: none; }
+  .reveal { opacity: 1; transform: none; }
+}

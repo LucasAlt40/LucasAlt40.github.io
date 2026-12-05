@@ -1,0 +1,31 @@
+.dock { position: fixed; right: 24px; bottom: 24px; z-index: 30; display: flex; align-items: center; padding: 5px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 12px 32px -14px rgba(0, 0, 0, .4); font-size: 12px; color: var(--muted); transition: background-color .45s; }
+.dock__toggle { position: relative; flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 999px; background: transparent; color: var(--ink); cursor: pointer; transition: transform .2s; }
+.dock__toggle:hover { transform: rotate(-12deg); }
+.dock__toggle svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.dock__dot { position: absolute; right: 7px; bottom: 7px; width: 11px; height: 11px; border: 2px solid var(--card); border-radius: 999px; background: var(--accent); transition: background-color .3s; }
+.dock__panel { display: flex; align-items: center; gap: 10px; max-width: 0; overflow: hidden; opacity: 0; white-space: nowrap; transition: max-width .4s var(--ease-out), opacity .25s ease, padding .4s; }
+.dock.is-open .dock__panel { max-width: 460px; padding: 0 4px 0 6px; opacity: 1; }
+.dock__colors { display: flex; align-items: center; gap: 8px; padding: 4px 0; }
+.dock__swatches { display: flex; gap: 6px; }
+.swatch { display: block; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 999px; background: var(--swatch); cursor: pointer; transition: transform .15s; }
+.swatch:hover { transform: scale(1.12); }
+.swatch[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--swatch); }
+.dock__more { width: 28px; height: 28px; padding: 0; border: 1.5px dashed var(--muted); border-radius: 999px; background: transparent; color: var(--muted); font: 500 14px var(--mono); line-height: 1; cursor: pointer; }
+.dock__sep { width: 1px; height: 24px; background: var(--line); }
+.dock__btn { height: 36px; padding: 0 12px; border: 1.5px solid var(--line); border-radius: 999px; background: transparent; color: var(--ink); font: 12px var(--mono); white-space: nowrap; cursor: pointer; }
+.dock__btn:hover { border-color: var(--ink); }
+.dock__inspect[aria-pressed="true"] { border-color: var(--acc); color: var(--acc); }
+.dock__play { display: none; background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+.pal-pop { position: absolute; right: 0; bottom: 58px; width: 260px; padding: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 18px 48px rgba(0, 0, 0, .2); color: var(--ink); }
+.pal-pop__title { margin-bottom: 10px; font-size: 12px; color: var(--muted); }
+.pal-pop__grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.pal-pop__grid .swatch { width: 100%; height: auto; aspect-ratio: 1; }
+.pal-pop__reset { width: 100%; margin-top: 12px; }
+
+@media (max-width: 860px) {
+  .dock { right: 12px; bottom: 12px; }
+  .dock.is-open { left: 12px; justify-content: space-between; }
+  .dock__play { display: inline-flex; align-items: center; height: 40px; margin-left: 4px; }
+  .dock.is-open .dock__play { display: none; }
+}

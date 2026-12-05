@@ -1,0 +1,56 @@
+.inspect main section, .inspect article, .inspect header, .inspect footer,
+.inspect h1, .inspect h2:not(.sr), .inspect h3, .inspect p, .inspect img, .inspect li {
+  outline: 1px dashed color-mix(in srgb, var(--acc) 45%, transparent);
+  outline-offset: 2px;
+}
+.inspect body, .inspect a, .inspect button:not(.ix-bar button):not(.ix-panel button) { cursor: crosshair; }
+.inspect h1::before, .inspect h2::before, .inspect h3::before { margin-right: 8px; font: 500 12px var(--mono); letter-spacing: 0; vertical-align: middle; color: var(--acc); }
+.inspect h1::before { content: "<h1>"; }
+.inspect h2::before { content: "<h2>"; }
+.inspect h3::before { content: "<h3>"; }
+
+.ix { position: fixed; inset: 0; z-index: 90; pointer-events: none; }
+.ix-margin, .ix-padding { position: fixed; border-style: solid; transition: all .08s linear; }
+.ix-margin { border-color: rgba(246, 178, 107, .45); }
+.ix-padding { border-color: rgba(147, 196, 125, .5); background: rgba(111, 168, 220, .32); }
+.ix-tip { position: fixed; left: 0; top: 0; padding: 7px 10px; background: #1E1E1E; color: #E8E8E8; font: 12px/1.5 var(--mono); white-space: nowrap; border-radius: 6px; box-shadow: 0 8px 24px -8px rgba(0, 0, 0, .5); }
+.ix-tip__head { display: flex; justify-content: space-between; gap: 14px; }
+.ix-tip__head b { font-weight: 500; color: #C792EA; }
+.ix-tip__head span { color: #8A8A8A; }
+.ix-tip__row { display: flex; align-items: center; gap: 6px; color: #B0B0B0; }
+.ix-tip__row i { width: 10px; height: 10px; border: 1px solid #555; border-radius: 2px; }
+
+.ix-bar { position: fixed; top: 88px; left: 50%; z-index: 95; display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 14px; background: #1E1E1E; color: #E8E8E8; font-size: 12px; white-space: nowrap; border-radius: 999px; box-shadow: 0 10px 30px -10px rgba(0, 0, 0, .55); transform: translateX(-50%); animation: ix-drop .3s ease both; }
+.ix-bar__dot { width: 8px; height: 8px; border-radius: 999px; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 30%, transparent); animation: ping 1.6s ease-in-out infinite; }
+.ix-bar .ix-dim { color: #8A8A8A; }
+.ix-bar button { padding: 4px 12px; border: 0; border-radius: 999px; background: #333; color: #E8E8E8; font: inherit; cursor: pointer; }
+.ix-bar button:hover { background: var(--accent); color: #fff; }
+@keyframes ix-drop { from { opacity: 0; transform: translate(-50%, -12px); } }
+
+.ix-panel { position: fixed; left: 16px; bottom: 16px; z-index: 95; width: min(460px, calc(100vw - 32px)); max-height: 60vh; overflow: auto; background: #1E1E1E; color: #D4D4D4; font-size: 12.5px; border: 1px solid #333; border-radius: 10px; box-shadow: 0 20px 50px -20px rgba(0, 0, 0, .6); animation: ix-up .25s ease both; }
+@keyframes ix-up { from { opacity: 0; transform: translateY(12px); } }
+.ix-panel__head { display: flex; justify-content: space-between; align-items: center; padding: 0 6px 0 10px; border-bottom: 1px solid #333; }
+.ix-tabs { display: flex; gap: 16px; }
+.ix-tabs span { padding: 9px 0; color: #8A8A8A; border-bottom: 2px solid transparent; }
+.ix-tabs .is-on { color: #E8E8E8; border-color: var(--accent); }
+.ix-close { padding: 4px 8px; border: 0; background: none; color: #8A8A8A; font-size: 18px; cursor: pointer; }
+.ix-close:hover { color: #fff; }
+.ix-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 8px 10px; border-bottom: 1px solid #2A2A2A; }
+.ix-crumbs button { padding: 2px 4px; border: 0; border-radius: 3px; background: none; color: #9CDCFE; font: inherit; cursor: pointer; }
+.ix-crumbs button:hover { background: #2A2D2E; }
+.ix-crumbs button[aria-current] { background: #264F78; color: #fff; }
+.ix-code { margin: 0; padding: 10px 12px; font: inherit; line-height: 1.6; white-space: pre-wrap; word-break: break-word; border-bottom: 1px solid #2A2A2A; }
+.ix-code:last-child { border-bottom: 0; }
+.ix-tag { color: #569CD6; }
+.ix-attr, .ix-prop { color: #9CDCFE; }
+.ix-val { color: #CE9178; }
+.ix-pun { color: #808080; }
+.ix-sel { color: #D7BA7D; }
+.ix-dim { color: #6A6A6A; }
+.ix-swatch { display: inline-block; width: 10px; height: 10px; margin-right: 5px; vertical-align: -1px; border: 1px solid #555; border-radius: 2px; }
+
+@media (max-width: 860px) {
+  .ix-bar { top: 74px; }
+  .ix-bar .ix-dim { display: none; }
+  .ix-panel { left: 8px; right: 8px; bottom: 72px; width: auto; max-height: 46vh; }
+}

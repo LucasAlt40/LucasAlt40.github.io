@@ -1,0 +1,67 @@
+.principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px 48px; padding: 72px 0; }
+.principle__n { color: var(--muted); }
+.principle__title { margin: 12px 0; font-size: 28px; line-height: 1.15; font-weight: 600; letter-spacing: -0.01em; }
+.principle p { font-size: 16px; line-height: 1.65; color: var(--body); }
+
+.arch { position: relative; display: flex; flex-wrap: wrap; gap: 40px 64px; padding: clamp(28px, 4vw, 48px); border: 2px solid var(--ink); border-radius: 10px; }
+.arch__head { flex: 1 1 380px; min-width: 0; }
+.arch__head .h2 { margin: 10px 0 20px; }
+.arch__text { display: grid; gap: 14px; }
+.arch__text p { font-size: 17px; line-height: 1.65; color: var(--body); }
+.arch__lists { flex: 1 1 420px; min-width: 0; display: grid; gap: 28px; }
+
+.feature { display: flex; flex-wrap: wrap; gap: 40px; padding: 40px 0; border-top: 2px solid var(--ink); }
+.feature__body { flex: 1 1 400px; min-width: 0; }
+.feature__meta { margin-bottom: 12px; }
+.feature__tagline { margin: 8px 0 16px; font-size: 20px; font-weight: 600; }
+.feature .body { margin-bottom: 20px; }
+.feature .tags { margin-bottom: 16px; }
+.role { margin-bottom: 24px; padding: 16px 18px; background: var(--panel); color: #F3F2EE; border-radius: var(--radius); font-size: 16px; line-height: 1.55; transition: background-color .45s; }
+.role .mono { font-size: 12px; color: color-mix(in oklab, var(--accent) 80%, white); }
+.feature__media { flex: 1.3 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 32px; }
+.feature__shot { display: block; }
+.feature__shot img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border: 1px solid var(--line); border-radius: var(--radius); }
+
+.side-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 40px; padding-top: 40px; border-top: 1px solid var(--line); }
+.side { display: flex; flex-direction: column; gap: 14px; }
+.side__shot img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; background: var(--panel); border-radius: var(--radius); }
+.side__tagline { font-size: 18px; font-weight: 600; }
+.side .body { font-size: 16px; }
+.side__links { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.side__note { font-size: 12px; line-height: 1.5; color: var(--muted); }
+
+
+.edu { display: flex; flex-wrap: wrap; gap: 32px 64px; }
+.edu__head { flex: 1 1 280px; }
+.edu__head .mono { margin-top: 12px; max-width: 260px; line-height: 1.7; }
+.edu__list { flex: 999 1 560px; min-width: 0; display: grid; gap: 16px; }
+.courses { display: grid; gap: 16px; }
+.course {
+  position: relative; display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 4px 32px; align-items: start;
+  padding: 24px 26px 24px 30px; overflow: hidden;
+  background: linear-gradient(120deg, color-mix(in srgb, var(--accent) 9%, var(--card)), var(--card) 55%);
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--line)); border-radius: 10px;
+}
+.course::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--acc); }
+.course::after { content: ""; position: absolute; right: -40px; top: -40px; width: 140px; height: 140px; border-radius: 999px; background: radial-gradient(color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%); pointer-events: none; }
+.course__when { grid-row: span 3; padding-top: 6px; color: var(--acc); }
+.course__title { font-size: 26px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; }
+.course__school { font-size: 17px; color: var(--body); }
+.course__note { justify-self: start; margin-top: 8px; padding: 4px 12px; font: 13px var(--mono); color: var(--acc); background: color-mix(in srgb, var(--accent) 10%, transparent); border-radius: 999px; }
+a.course__note { display: inline-flex; align-items: center; min-height: 32px; text-decoration: none; }
+a.course__note:hover { background: color-mix(in srgb, var(--accent) 18%, transparent); }
+.edu__languages { padding-top: 8px; font-size: 17px; }
+
+.stack { padding-top: 64px; padding-bottom: 24px; }
+.stack__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px 48px; }
+.stack__grid dt { margin-bottom: 8px; color: var(--muted); }
+.stack__grid dd { font-size: 17px; line-height: 1.55; }
+
+@media (max-width: 860px) {
+  .course { grid-template-columns: 1fr; padding: 20px 20px 20px 24px; }
+  .course__when { grid-row: auto; padding-top: 0; }
+  .course__title { font-size: 22px; }
+}
+@media (max-width: 420px) {
+  .side-grid { grid-template-columns: 1fr; }
+}
